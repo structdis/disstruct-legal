@@ -27,11 +27,11 @@
   <section>
     <h2 id="the-approval-loop">The approval loop</h2>
     <ol class="steps">
-      <li><strong>We inspect.</strong> We read your current roles, categories and channels. Nothing is changed yet.</li>
-      <li><strong>We draft a plan.</strong> A local AI model (or a curated preset) produces a complete list of proposed operations — what will be created, renamed or configured.</li>
-      <li><strong>The plan is frozen with a code.</strong> You receive a 12-character code. The plan cannot be approved unless that exact code matches the one you reviewed.</li>
-      <li><strong>You approve it.</strong> Only the current server owner can run the approve command for their own server.</li>
-      <li><strong>We apply it, then audit.</strong> The operator executes your approved plan. We check every created object against the approved list and report mismatches.</li>
+      <li><strong>Check readiness.</strong> Use the build or makeover inspect command to check permissions, the current layout, storage and conflicting jobs.</li>
+      <li><strong>Review the frozen plan.</strong> Use the show command to open the complete attachment. Check each proposed change and the 12-character code.</li>
+      <li><strong>Approve the exact draft.</strong> The current server owner can select the approval button or enter the matching code. The operator starts the approved work separately.</li>
+      <li><strong>Save a safety snapshot.</strong> Before a build, makeover, resume or rename rollback, the bot encrypts and verifies a configuration snapshot. A failed check pauses that run before changes. These snapshots are separate from your versioned protection history.</li>
+      <li><strong>Watch progress.</strong> Run the status command during a job for private updates lasting up to 13 minutes. Run it again to refresh. We audit the result against the approved plan.</li>
       <li><strong>We hand over and leave.</strong> Finalize captures a verified configuration snapshot; the bot leaves only after you explicitly authorize departure.</li>
     </ol>
   </section>
