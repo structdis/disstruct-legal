@@ -86,7 +86,7 @@
       <dt><code>/disstruct makeover authorize-rollback</code></dt>
       <dd>Approve name rollback. <small>Options — code</small></dd>
       <dt><code>/disstruct makeover approve-leave</code></dt>
-      <dd>Authorize bot departure. <small>Options — code</small></dd>
+      <dd>Accept the finished makeover or rollback, save a verified snapshot and leave automatically. The status button does the same. <small>Options — code</small></dd>
     </dl>
   </section>
 
@@ -107,13 +107,13 @@
       <dt><code>/disstruct build audit</code></dt>
       <dd>Check created objects and settings.</dd>
       <dt><code>/disstruct build approve-leave</code></dt>
-      <dd>Authorize bot departure. <small>Options — code</small></dd>
+      <dd>Accept the completed build, save a verified snapshot and leave automatically. The status button does the same. <small>Options — code</small></dd>
     </dl>
   </section>
 
   <section>
     <h2>Snapshots and recovery</h2>
-    <p>Protection help is open to everyone. Server owners can check or disable a schedule even if customer approval has lapsed. Other actions require an approved customer who owns the server. The bot needs Administrator permission to capture a snapshot. Recovery stops at review and consent.</p>
+    <p>Protection help is open to everyone. Other actions require an approved customer who owns the server. Reinvite DisStruct to inspect saved versions after handover. Recovery stops at review and consent.</p>
     <dl class="commands">
       <dt><code>/disstruct vault capture</code></dt>
       <dd>Save a standalone configuration snapshot outside the version history.</dd>
@@ -123,8 +123,6 @@
       <dd>Save a new version with an optional private label and note. <small>Options — name (optional), note (optional)</small></dd>
       <dt><code>/disstruct vault health</code></dt>
       <dd>Decrypt every protection version and check its link to the previous capture and the saved history.</dd>
-      <dt><code>/disstruct vault schedule</code></dt>
-      <dd>Check status or choose daily backups, weekly backups, daily health checks only, or off. Scheduled backups save changed configurations only. <small>Options — mode (optional)</small></dd>
       <dt><code>/disstruct vault versions</code></dt>
       <dd>Browse named versions and download the private notes for that page. <small>Options — page (optional)</small></dd>
       <dt><code>/disstruct vault compare</code></dt>

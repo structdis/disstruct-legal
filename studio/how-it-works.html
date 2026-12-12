@@ -32,7 +32,7 @@
       <li><strong>Approve the exact draft.</strong> The current server owner can select the approval button or enter the matching code. The operator starts the approved work separately.</li>
       <li><strong>Save a safety snapshot.</strong> Before a build, makeover, resume or rename rollback, the bot encrypts and verifies a configuration snapshot. A failed check pauses that run before changes. These snapshots are separate from your versioned protection history.</li>
       <li><strong>Watch progress.</strong> Run the status command during a job for private updates lasting up to 13 minutes. Run it again to refresh. We audit the result against the approved plan.</li>
-      <li><strong>We hand over and leave.</strong> Finalize captures a verified configuration snapshot; the bot leaves only after you explicitly authorize departure.</li>
+      <li><strong>Accept the finished server.</strong> Check the result, then run <code>/disstruct build status</code> or <code>/disstruct makeover status</code>. The server owner selects <strong>Confirm result, save snapshot &amp; leave</strong>. DisStruct audits the work, saves a verified encrypted version, gives you a receipt and leaves. If a check fails, it stays so you can resolve the issue.</li>
     </ol>
   </section>
 
@@ -63,15 +63,9 @@
   </section>
 
   <section>
-    <h2 id="schedules">Automatic protection</h2>
-    <p>Scheduling starts off. First save a baseline with <code>/disstruct vault protect</code>. Then run <code>/disstruct vault schedule</code> and choose a mode.</p>
-    <ul>
-      <li><strong>Daily or weekly backup.</strong> The bot checks every version before saving a changed configuration. Unchanged servers keep their current version number.</li>
-      <li><strong>Daily health check only.</strong> The bot verifies existing protection versions without taking another snapshot.</li>
-      <li><strong>Off.</strong> Stop scheduled runs and keep all saved versions. Pre-change safety snapshots still run during projects.</li>
-    </ul>
-    <p>Leave the mode blank to check the last result and next check. Runs start 24 hours or seven days after setup. The bot checks every five minutes while online and defers busy servers. After downtime it checks once when available.</p>
-    <p>A failed health, access or storage check pauses the schedule. Check the status in Discord, resolve the problem and choose the mode again. You can still check or disable a schedule if your customer approval expires.</p>
+    <h2 id="temporary-access">Temporary access</h2>
+    <p>DisStruct works in your server for the project. Approving a plan allows the work to begin. You accept the result separately. There are no scheduled backups or background checks after departure.</p>
+    <p>Keep your snapshot receipt. The first handover creates a baseline if you have none. Later handovers add versions without replacing earlier ones. To update your server, review history or plan recovery, use <code>/disstruct customer invite</code> in the home Discord to reinstall DisStruct.</p>
   </section>
 
   <section>
@@ -99,7 +93,7 @@
     <ul>
       <li><strong>Recovery is preview and approval only.</strong> We can compare a saved version against your server, freeze a draft of safe additions to add back, and record your consent for that exact draft. <em>Automated restore execution and ownership transfer are not available yet</em> — those remain future development work.</li>
       <li><strong>You approve every change.</strong> No command applies changes without the current server owner approving a matching frozen code.</li>
-      <li><strong>The bot leaves on its own terms.</strong> It will not leave your server until a final audit passes and you explicitly authorise departure, so nothing is abandoned mid-change.</li>
+      <li><strong>You control departure.</strong> Only the current owner can confirm the finished project. No separate operator action is required to leave.</li>
     </ul>
   </section>
 
