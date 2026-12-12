@@ -174,22 +174,85 @@ if(byId('report')){
     ]},true);
   };
   const brief=byId('brief'),service=byId('service'),button=byId('copyBrief');
-  service.onchange=()=>{
-    byId('prompt').textContent=[
-      'Who is the server for and which channels will they need?',
-      'What should we add and what must stay unchanged?',
-      'Which names should change and what style do you prefer?',
-      'Which version do you need help with and what went wrong?',
-      'What would you like help with?'
-    ][service.selectedIndex];
+  const prompts={
+    new:[
+      ['Purpose','Who will join and what will they do together?'],
+      ['Channels','Which text rooms, voice rooms and announcement spaces do you need?'],
+      ['Roles and access','Name your member and staff groups. Which areas should be private?'],
+      ['Visual style','Describe a theme, role colours, naming style or symbols to avoid.']
+    ],
+    renovation:[
+      ['Goals','What is difficult to find or use today?'],
+      ['Additions','Which categories, channels and roles are missing?'],
+      ['Keep unchanged','Which spaces, role names and access rules must stay as they are?'],
+      ['Design','How should additions fit the existing layout and colours?']
+    ],
+    makeover:[
+      ['Scope','Which channels, categories or roles should be renamed?'],
+      ['Style','What tone, spacing and decorative symbols do you prefer?'],
+      ['Examples','Give an example of a current name and the name you would prefer.'],
+      ['Exceptions','Which names must stay exactly as they are?']
+    ],
+    recovery:[
+      ['Recovery goal','What is missing? Is this the original server or a replacement?'],
+      ['Source','Which server ID and saved version should we check?'],
+      ['Selection','Which missing roles, categories or channels matter most?'],
+      ['Problem','What happened during preview or approval? Remove any private details.']
+    ],
+    advice:[
+      ['Question','What would you like help with?'],
+      ['Context','What have you tried and what outcome would help?']
+    ]
   };
-  brief.oninput=()=>{
-    const size=brief.value.trim().length;
-    byId('length').textContent=brief.value.length+' / 1800'+(size<20?' · Minimum 20 characters':'');
+  const drafts=new Map();
+  const questions=byId('questions'),save=byId('saveDraft'),swap=byId('swapDraft');
+  let current;
+  function compose(answers){
+    const parts=answers.map((value,index)=>({value:value.trim(),label:prompts[service.value][index][0]}))
+      .filter(part=>part.value);
+    return parts.length===1?parts[0].value:parts.map(part=>part.label+': '+part.value).join('\n\n');
+  }
+  function refresh(){
+    const text=compose(current.answers),size=text.length;
+    brief.value=text;
+    const count=byId('length');
+    count.textContent=size+' / 1800'+(size>1800?' · Remove '+(size-1800)+' characters':size<20?' · Minimum 20 characters':'');
+    count.classList.toggle('over',size>1800);
     button.disabled=size<20||size>1800;
+    button.textContent='Copy brief';
+    const previous=current.previous?compose(current.previous):'';
+    byId('previous').value=previous;
+    byId('comparison').hidden=!previous;
+    save.disabled=!text||text===previous;
+    swap.disabled=text===previous;
+    save.textContent=previous?'Replace earlier draft':'Keep for comparison';
+    byId('revision').textContent=!previous?'':previous===text?'Draft kept. Edit your answers to compare versions.':
+      'Swap drafts to bring the earlier answers back and keep your current edits.';
+  }
+  function showQuestions(){
+    questions.replaceChildren(...prompts[service.value].map(([label,hint],index)=>{
+      const field=element('label',label);
+      const input=document.createElement('textarea');
+      input.rows=index===0?4:3;
+      input.autocomplete='off';
+      input.value=current.answers[index];
+      input.oninput=()=>{current.answers[index]=input.value;refresh();};
+      field.append(element('small',hint),input);
+      return field;
+    }));
+    refresh();
+  }
+  service.onchange=()=>{
+    current=drafts.get(service.value)||{answers:prompts[service.value].map(()=>''),previous:null};
+    drafts.set(service.value,current);
+    showQuestions();
   };
-  button.onclick=()=>copy(button,brief.value.trim());
+  save.onclick=()=>{current.previous=current.answers.slice();refresh();};
+  swap.onclick=()=>{
+    [current.answers,current.previous]=[current.previous,current.answers];
+    showQuestions();
+  };
+  button.onclick=()=>copy(button,brief.value);
   service.onchange();
-  brief.oninput();
-  window.addEventListener('pagehide',()=>{clear();brief.value='';brief.oninput();});
+  window.addEventListener('pagehide',()=>{clear();drafts.clear();service.selectedIndex=0;service.onchange();});
 }

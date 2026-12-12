@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Customer dashboard | DisStruct Studio</title>
-<link rel="stylesheet" href="style.css">
-<script src="studio.js" defer></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="studio.js?v=2" defer></script>
 </head>
 <body>
 <header>
@@ -34,14 +34,27 @@
   </section>
   <section>
     <h2>Plan your next request</h2>
-    <p>Describe your project without passwords, tokens or private messages. Copy your brief into the description field of a request in <code>/studio</code>. Nothing is submitted here.</p>
-    <label>Service<select id="service">
-      <option>New Server</option><option>Renovation</option><option>Makeover</option><option>Recovery Support</option><option>Ask a Question</option>
+    <p>Choose a service and answer the questions that matter to you. Leave out passwords, tokens and private messages. Drafts stay in this tab and disappear when you leave or refresh.</p>
+    <label>Service<select id="service" autocomplete="off">
+      <option value="new">New Server</option><option value="renovation">Renovation</option><option value="makeover">Makeover</option><option value="recovery">Recovery Support</option><option value="advice">Ask a Question</option>
     </select></label>
-    <label id="prompt" for="brief">Who is the server for and which channels will they need?</label>
-    <textarea id="brief" rows="6" maxlength="1800" autocomplete="off"></textarea>
-    <output id="length">0 / 1800</output>
-    <div class="hero-cta"><button id="copyBrief" disabled>Copy brief</button><a href="https://discord.gg/6nVpw8YBjs">Open Discord ↗</a></div>
+    <div class="planner">
+      <div id="questions"></div>
+      <div class="card review">
+        <p class="eyebrow">Discord preview</p>
+        <h3><label for="brief">Your brief</label></h3>
+        <textarea id="brief" rows="9" readonly autocomplete="off" aria-describedby="length"></textarea>
+        <output id="length" role="status"></output>
+        <div class="hero-cta"><button id="copyBrief" disabled>Copy brief</button><button class="btn--ghost" id="saveDraft" disabled>Keep for comparison</button></div>
+        <div id="comparison" hidden>
+          <label for="previous">Earlier draft</label>
+          <textarea id="previous" rows="6" readonly autocomplete="off"></textarea>
+          <button class="btn--ghost" id="swapDraft">Swap drafts</button>
+        </div>
+        <p id="revision" role="status"></p>
+        <p>In <a href="https://discord.gg/6nVpw8YBjs">the home Discord</a>, run <code>/studio</code>, choose the same service and paste your brief into the description. For revisions, reply in your existing ticket.</p>
+      </div>
+    </div>
   </section>
   <footer><a href="commands.html">Command guide</a> · <a href="https://structdis.github.io/disstruct-legal/privacy.html">Privacy policy</a></footer>
 </main>
