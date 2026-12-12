@@ -118,17 +118,19 @@
       <dt><code>/disstruct vault capture</code></dt>
       <dd>Save a standalone configuration snapshot outside the version history.</dd>
       <dt><code>/disstruct vault protect</code></dt>
-      <dd>Save the immutable original configuration.</dd>
+      <dd>Save your original configuration. <small>Options — name (optional), note (optional)</small></dd>
       <dt><code>/disstruct vault sync</code></dt>
-      <dd>Save a new protection version.</dd>
+      <dd>Save a new version with an optional private label and note. <small>Options — name (optional), note (optional)</small></dd>
+      <dt><code>/disstruct vault health</code></dt>
+      <dd>Decrypt every protection version and check its link to the previous capture and the saved history.</dd>
       <dt><code>/disstruct vault versions</code></dt>
-      <dd>Browse and verify protection history. <small>Options — page (optional)</small></dd>
+      <dd>Browse named versions and download the private notes for that page. <small>Options — page (optional)</small></dd>
       <dt><code>/disstruct vault compare</code></dt>
-      <dd>Compare two protection versions. <small>Options — from, to</small></dd>
+      <dd>Compare version changes in a chart and download the detailed report. <small>Options — from, to</small></dd>
       <dt><code>/disstruct vault restore-preview</code></dt>
       <dd>Preview a saved version against this server. <small>Options — version, source (optional)</small></dd>
       <dt><code>/disstruct vault restore-plan</code></dt>
-      <dd>Freeze a draft of safe additions for review. <small>Options — version, source (optional)</small></dd>
+      <dd>Select up to 25 comma-separated source IDs from the preview, including missing parent categories. Leave IDs blank for all eligible additions. <small>Options — version, source (optional), ids (optional)</small></dd>
       <dt><code>/disstruct vault restore-show</code></dt>
       <dd>Retrieve a frozen draft and its approval record. <small>Options — code</small></dd>
       <dt><code>/disstruct vault restore-approve</code></dt>
