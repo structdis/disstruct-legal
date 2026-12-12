@@ -42,7 +42,7 @@
       <article class="card">
         <span class="badge badge--green">Fresh build</span>
         <h3>Create a new server layout</h3>
-        <p>Four role profiles (staff, moderator, member, vip), themed categories, text and voice channels with scoped permissions, plus safety settings. Use a curated preset or a custom local-AI design from your brief.</p>
+        <p>Choose a preset or a custom design based on your brief. Review themed roles, categories, text and voice channels, access rules and safety settings before work begins.</p>
       </article>
       <article class="card">
         <span class="badge badge--green">Non-destructive</span>
@@ -60,6 +60,18 @@
         <p><code>/disstruct vault protect</code> saves an encrypted baseline. Use <code>/disstruct vault sync</code> after changes to save another version. The vault uses AES-256-GCM and checks snapshot integrity when reading.</p>
       </article>
     </div>
+  </section>
+
+  <section>
+    <h2 id="role-order">Review your roles</h2>
+    <p>New build plans list four roles from highest to lowest. Your theme sets the names and colours. Staff and moderators appear in separate groups in the member list.</p>
+    <ol>
+      <li><strong>Staff</strong> can manage messages and threads and moderate members.</li>
+      <li><strong>Moderators</strong> can manage messages and moderate members.</li>
+      <li><strong>VIP</strong> sits above Member so its colour takes priority when someone has both roles.</li>
+      <li><strong>Member</strong> is the general community role. Neither VIP nor Member adds server permissions.</li>
+    </ol>
+    <p>Assign roles yourself after review. Check the permissions everyone inherits from <code>@everyone</code>, other roles and channel overrides before inviting members. DisStruct checks the new roles against the approved plan before handover.</p>
   </section>
 
   <section>
