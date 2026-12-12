@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How it works | DisStruct Studio</title>
+<meta name="description" content="How DisStruct Studio builds, renovates and restyles Discord servers: frozen previews, owner approval, encrypted snapshots and safe handover.">
+<link rel="stylesheet" href="style.css">
+<script src="studio.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span aria-hidden="true">◈</span> DisStruct Studio</a>
+  <nav aria-label="Site navigation">
+    <a href="index.html">Home</a>
+    <a aria-current="page" href="how-it-works.html">How it works</a>
+    <a href="commands.html">Commands</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="https://structdis.github.io/disstruct-legal/">Legal</a>
+  </nav>
+</header>
+
+<main>
+  <h1>How DisStruct Studio works</h1>
+  <p class="intro">Review the proposed build or makeover before approving it. A local model helps draft designs. The bot saves encrypted snapshots of your server configuration.</p>
+
+  <section>
+    <h2 id="the-approval-loop">The approval loop</h2>
+    <ol class="steps">
+      <li><strong>We inspect.</strong> We read your current roles, categories and channels. Nothing is changed yet.</li>
+      <li><strong>We draft a plan.</strong> A local AI model (or a curated preset) produces a complete list of proposed operations — what will be created, renamed or configured.</li>
+      <li><strong>The plan is frozen with a code.</strong> You receive a 12-character code. The plan cannot be approved unless that exact code matches the one you reviewed.</li>
+      <li><strong>You approve it.</strong> Only the current server owner can run the approve command for their own server.</li>
+      <li><strong>We apply it, then audit.</strong> The operator executes your approved plan. We check every created object against the approved list and report mismatches.</li>
+      <li><strong>We hand over and leave.</strong> Finalize captures a verified configuration snapshot; the bot leaves only after you explicitly authorize departure.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2 id="what-we-can-do">What we can do</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="badge badge--green">Fresh build</span>
+        <h3>Create a new server layout</h3>
+        <p>Four role profiles (staff, moderator, member, vip), themed categories, text and voice channels with scoped permissions, plus safety settings. Use a curated preset or a custom local-AI design from your brief.</p>
+      </article>
+      <article class="card">
+        <span class="badge badge--green">Non-destructive</span>
+        <h3>Add structure to an existing server</h3>
+        <p>The <code>expand</code> mode reuses compatible categories and adds missing sections. Your existing channels, messages and permissions are preserved — we only fill gaps.</p>
+      </article>
+      <article class="card">
+        <span class="badge badge--green">Cosmetic</span>
+        <h3>Restyle with rollback</h3>
+        <p>A makeover is a read-only rename plan. You preview the exact renames and warnings, approve, and apply. If you change your mind, the owner authorises a rollback to the previous names.</p>
+      </article>
+      <article class="card">
+        <span class="badge badge--green">Encrypted</span>
+        <h3>Snapshot and protect your server</h3>
+        <p><code>/disstruct vault protect</code> saves an encrypted baseline. Use <code>/disstruct vault sync</code> after changes to save another version. The vault uses AES-256-GCM and checks snapshot integrity when reading.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="what-we-capture">What a snapshot captures</h2>
+    <p>Compare a saved configuration with your current server and review a recovery draft. The bot cannot apply the draft.</p>
+    <div class="grid">
+      <article class="card">
+        <span class="badge badge--green">Captured</span>
+        <h3>In the snapshot</h3>
+        <p>Guild settings, roles, categories, channels, channel permission overwrites, and AutoMod rules.</p>
+      </article>
+      <article class="card">
+        <span class="badge badge--amber">Not captured</span>
+        <h3>Outside this format</h3>
+        <p>Messages, members and their role assignments, threads, onboarding, uploaded asset files, and third-party integrations.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="limits">Honest limits</h2>
+    <p>We'd rather tell you what isn't available than over-promise. As of the current release:</p>
+    <ul>
+      <li><strong>Recovery is preview and approval only.</strong> We can compare a saved version against your server, freeze a draft of safe additions to add back, and record your consent for that exact draft. <em>Automated restore execution and ownership transfer are not available yet</em> — those remain future development work.</li>
+      <li><strong>You approve every change.</strong> No command applies changes without the current server owner approving a matching frozen code.</li>
+      <li><strong>The bot leaves on its own terms.</strong> It will not leave your server until a final audit passes and you explicitly authorise departure, so nothing is abandoned mid-change.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="privacy">Privacy by design</h2>
+    <p>Ticket channels restrict access to the requester, the bot and authorised staff. Server administrators also have access. We retain structured request records for support. Configuration snapshots exclude chat transcripts.</p>
+  </section>
+
+  <footer>
+    DisStruct Studio · Independent project · <a href="mailto:structdis@gmail.com">structdis@gmail.com</a><br>
+    <span class="meta">Legal information lives at <a href="https://structdis.github.io/disstruct-legal/">structdis.github.io/disstruct-legal/</a>.</span>
+  </footer>
+</main>
+</body>
+</html>
