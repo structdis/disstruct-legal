@@ -63,6 +63,18 @@
   </section>
 
   <section>
+    <h2 id="schedules">Automatic protection</h2>
+    <p>Scheduling starts off. First save a baseline with <code>/disstruct vault protect</code>. Then run <code>/disstruct vault schedule</code> and choose a mode.</p>
+    <ul>
+      <li><strong>Daily or weekly backup.</strong> The bot checks every version before saving a changed configuration. Unchanged servers keep their current version number.</li>
+      <li><strong>Daily health check only.</strong> The bot verifies existing protection versions without taking another snapshot.</li>
+      <li><strong>Off.</strong> Stop scheduled runs and keep all saved versions. Pre-change safety snapshots still run during projects.</li>
+    </ul>
+    <p>Leave the mode blank to check the last result and next check. Runs start 24 hours or seven days after setup. The bot checks every five minutes while online and defers busy servers. After downtime it checks once when available.</p>
+    <p>A failed health, access or storage check pauses the schedule. Check the status in Discord, resolve the problem and choose the mode again. You can still check or disable a schedule if your customer approval expires.</p>
+  </section>
+
+  <section>
     <h2 id="what-we-capture">What a snapshot captures</h2>
     <p>Give a capture a name such as “Before channel redesign” and add a private note. The vault encrypts these details with the snapshot. Keep any notes you download from Discord private.</p>
     <p>Use <code>/disstruct vault health</code> to check the full protection history. A comparison chart shows additions, removals and changes. The attached report identifies the resources and fields.</p>
